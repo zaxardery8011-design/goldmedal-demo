@@ -28,4 +28,9 @@
 ## 連結
 
 - [官網](https://zaxardery8011-design.github.io/goldmedal-demo/)：課程、影片、地圖、試讀
+- [影片](https://zaxardery8011-design.github.io/goldmedal-demo/films.html)：依課程與年級挑影片
+- [課程](https://zaxardery8011-design.github.io/goldmedal-demo/courses.html)
+- [年級](https://zaxardery8011-design.github.io/goldmedal-demo/grades.html)：新小一到六年級
+- [寒暑假](https://zaxardery8011-design.github.io/goldmedal-demo/camp.html)
+- [怎麼來](https://zaxardery8011-design.github.io/goldmedal-demo/visit.html)：兩校地址、電話、常見問題
 - [復興校 Facebook](https://www.facebook.com/goldmedal3310055)：上課日常
