@@ -56,18 +56,24 @@
     if (document.body.getAttribute('data-page') === 'goldmedal_full.html') return '?' + query + '#films';
     return 'films.html?' + query;
   }
-  function paintLimited(el, list, href, label) {
+  function paintLimited(el, list) {
     var picked = [];
     list.forEach(function (v) {
-      if (!v || picked.length >= 3 || usedOnPage[v.id]) return;
+      if (!v || usedOnPage[v.id]) return;
       usedOnPage[v.id] = 1;
       picked.push(v);
     });
-    paint(el, picked);
-    if (list.length > picked.length) {
+    var SHOW = 6;
+    paint(el, picked.slice(0, SHOW));
+    if (picked.length > SHOW) {
       var more = document.createElement('p');
       more.className = 'morev';
-      more.innerHTML = '<a class="btn" href="' + href + '">' + label + '</a>';
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn o';
+      b.textContent = '再看 ' + (picked.length - SHOW) + ' 支';
+      b.addEventListener('click', function () { paint(el, picked); more.remove(); });
+      more.appendChild(b);
       el.insertAdjacentElement('afterend', more);
     }
   }
@@ -89,12 +95,12 @@
   document.querySelectorAll('[data-course]').forEach(function (el) {
     var key = el.getAttribute('data-course');
     var list = key === 'studio' ? studioList() : ofCourse(key);
-    paintLimited(el, list, filmHref('course=' + encodeURIComponent(key)), '到影片館看' + (COURSE_NAME[key] || '這一類'));
+    paintLimited(el, list);
   });
   document.querySelectorAll('[data-grade]').forEach(function (el) {
     var g = el.getAttribute('data-grade');
     var list = videos.filter(function (v) { return (v.grades || []).indexOf(g) !== -1; });
-    paintLimited(el, list, filmHref('grade=' + encodeURIComponent(g)), '到影片館看' + (GRADE_NAME[g] || '這個年級'));
+    paintLimited(el, list);
   });
   var campWall = byId('campWall');
   if (campWall) paint(campWall, videos.filter(function (v) { return v.camp && v.season !== 'winter'; }));
@@ -188,11 +194,60 @@
     apply(start, false);
   }
 
+  var NEWS = window.GM_NEWS || [];
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function isPast(n) { return !!n['到期日'] && String(n['到期日']) < today(); }
+  function newsItem(n) {
+    var lines = [].concat(n['內容'] || []).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('');
+    var img = n['圖片'] ? '<img src="' + esc(n['圖片']) + '" alt="' + esc(n['標題'] || '') + '" loading="lazy">' : '';
+    var link = n['連結'] ? '<a class="lk" href="' + esc(n['連結']) + '">看詳細</a>' : '';
+    return '<article class="ni"><p class="nm"><span class="ncp">' + esc(n['校區'] || '') + '</span><time>' + esc(n['日期'] || '') + '</time></p><h3>' + esc(n['標題'] || '') + '</h3>' + lines + img + link + '</article>';
+  }
+  var sortedNews = NEWS.slice().sort(function (a, b) { return String(b['日期'] || '').localeCompare(String(a['日期'] || '')); });
+  document.querySelectorAll('[data-news]').forEach(function (el) {
+    var want = el.getAttribute('data-news');
+    var list = sortedNews.filter(function (n) { return want === 'past' ? isPast(n) : !isPast(n); });
+    var lim = Number(el.getAttribute('data-limit') || 0);
+    if (lim) list = list.slice(0, lim);
+    el.innerHTML = list.map(newsItem).join('');
+    if (want === 'past' && byId('pastBox')) byId('pastBox').hidden = list.length === 0;
+    if (want === 'current' && byId('newsEmpty')) byId('newsEmpty').hidden = list.length !== 0;
+  });
+
+  var picks = Array.prototype.slice.call(document.querySelectorAll('[data-pick]'));
+  if (picks.length) {
+    var vps = Array.prototype.slice.call(document.querySelectorAll('.vp'));
+    function choose(key, scroll) {
+      picks.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-pick') === key ? 'true' : 'false'); });
+      vps.forEach(function (p) { p.hidden = p.getAttribute('data-campus') !== key; });
+      if (scroll) { var on = byId(key); if (on) on.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+    }
+    vps.forEach(function (p) { p.hidden = true; });
+    picks.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var key = b.getAttribute('data-pick');
+        choose(key, true);
+        try { history.replaceState(null, '', '#' + key); } catch (err) {}
+      });
+    });
+    var h = location.hash.replace('#', '');
+    if (h === 'fuxing' || h === 'yuwen') choose(h, false);
+  }
+
   var dlg = byId('dlg');
   function openVideo(id) {
     var v = videos.find(function (x) { return x.id === id; });
-    if (!v) return;
-    var url = 'https://www.facebook.com/reel/' + v.id;
+    var wideVideo = false;
+    if (!v) {
+      var btn = document.querySelector('[data-v="' + id + '"][data-t]');
+      if (!btn) return;
+      v = { id: id, title: btn.getAttribute('data-t') };
+      wideVideo = true;
+    }
+    var url = wideVideo ? 'https://www.facebook.com/watch/?v=' + v.id : 'https://www.facebook.com/reel/' + v.id;
     if (FB[v.id]) {
       window.open(url, '_blank', 'noopener');
       return;
@@ -203,7 +258,7 @@
     byId('dl').textContent = '到 Facebook 看';
     if (!dlg.open) dlg.showModal();
     var wide = Math.max(280, byId('df').clientWidth || 360);
-    var tall = Math.round(wide * 16 / 9);
+    var tall = wideVideo ? Math.round(wide * 9 / 16) : Math.round(wide * 16 / 9);
     var src = 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(url) + '&show_text=false&width=' + wide + '&height=' + tall;
     byId('df').innerHTML = '<iframe allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="' + esc(v.title) + '" width="' + wide + '" height="' + tall + '" style="width:100%;height:' + tall + 'px" src="' + src + '"></iframe>';
   }
