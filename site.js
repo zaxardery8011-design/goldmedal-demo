@@ -245,7 +245,7 @@
       var btn = document.querySelector('[data-v="' + id + '"][data-t]');
       if (!btn) return;
       v = { id: id, title: btn.getAttribute('data-t') };
-      wideVideo = true;
+      wideVideo = !btn.hasAttribute('data-reel');
     }
     var url = wideVideo ? 'https://www.facebook.com/watch/?v=' + v.id : 'https://www.facebook.com/reel/' + v.id;
     if (FB[v.id]) {
@@ -273,6 +273,18 @@
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener('close', function () { byId('df').replaceChildren(); });
   }
+
+  /* 立案資料：config.js 三格都填了才會出現在頁尾，沒填就不顯示 */
+  var foot = document.querySelector('footer .w');
+  var LIC = window.GM_LICENSE || {};
+  [['fuxing', '復興校'], ['yuwen', '裕文校']].forEach(function (c) {
+    var x = LIC[c[0]] || {};
+    if (!foot || !x.name || !x.org || !x.no) return;
+    var s = document.createElement('span');
+    s.className = 'lic';
+    s.textContent = c[1] + '立案　' + x.name + '　' + x.org + '　' + x.no;
+    foot.appendChild(s);
+  });
 
   var tel = byId('tel');
   document.querySelectorAll('.js-call').forEach(function (b) {

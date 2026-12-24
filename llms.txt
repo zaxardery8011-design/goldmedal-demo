@@ -4,7 +4,7 @@
 
 ## 兩個校區
 
-- 復興校：台南市東區裕農三街209號，復興國小旁，電話 06-331-0055，LINE @046jdvdx。英文是強納生美語，數學是金牌國小數學團隊。
+- 復興校：台南市東區裕農三街209號，復興國小旁，電話 06-331-0055，LINE @046jdvdx。英文是強納生美語，數學是金牌國小數學團隊。新小一有啟蒙美語。
 - 裕文校：台南市東區裕文路329號，裕文國小旁，電話 06-331-5998，LINE @015yswye。英文是 Live ABC 互動美語。
 
 ## 頁面
@@ -12,7 +12,7 @@
 - [為什麼選擇小金牌](https://zaxardery8011-design.github.io/goldmedal-demo/)：四大優勢
 - [最新消息](https://zaxardery8011-design.github.io/goldmedal-demo/news.html)：近期活動和開課消息
 - [復興校](https://zaxardery8011-design.github.io/goldmedal-demo/fuxing.html)
-- [裕文校](https://zaxardery8011-design.github.io/goldmedal-demo/yuwen.html)：一到四年級課輔課表
+- [裕文校](https://zaxardery8011-design.github.io/goldmedal-demo/yuwen.html)：一到四年級課輔課表、教學影片
 - [小金牌課程](https://zaxardery8011-design.github.io/goldmedal-demo/courses.html)：各類課程的上課影片
 - [冬令營／夏令營](https://zaxardery8011-design.github.io/goldmedal-demo/camp.html)
 - [榮譽金榜](https://zaxardery8011-design.github.io/goldmedal-demo/honor.html)

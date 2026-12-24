@@ -1012,6 +1012,8 @@ footer span{display:block}
   .teach img{width:104px;height:104px}
 }
 .hon .po{aspect-ratio:16/9;min-height:0;height:auto}
+.blk .grid{margin-top:14px}
+.course .tx{text-decoration:underline;text-underline-offset:3px;font-weight:800}
 
 /* 手機課程封面縮小成一排兩支 */
 @media(max-width:640px){
