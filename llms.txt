@@ -9,11 +9,11 @@
 
 ## 頁面
 
-- [為什麼選擇小金牌](https://zaxardery8011-design.github.io/goldmedal-demo/)：四大優勢
-- [最新消息](https://zaxardery8011-design.github.io/goldmedal-demo/news.html)：近期活動和開課消息
-- [復興校](https://zaxardery8011-design.github.io/goldmedal-demo/fuxing.html)
-- [裕文校](https://zaxardery8011-design.github.io/goldmedal-demo/yuwen.html)：一到四年級課輔課表、教學影片
-- [小金牌課程](https://zaxardery8011-design.github.io/goldmedal-demo/courses.html)：各類課程的上課影片
-- [冬令營／夏令營](https://zaxardery8011-design.github.io/goldmedal-demo/camp.html)
-- [榮譽金榜](https://zaxardery8011-design.github.io/goldmedal-demo/honor.html)
-- [預約試讀](https://zaxardery8011-design.github.io/goldmedal-demo/visit.html)
+- [為什麼選擇小金牌](https://goldmedalkids.tw/)：四大優勢
+- [最新消息](https://goldmedalkids.tw/news.html)：近期活動和開課消息
+- [復興校](https://goldmedalkids.tw/fuxing.html)
+- [裕文校](https://goldmedalkids.tw/yuwen.html)：一到四年級課輔課表、教學影片
+- [小金牌課程](https://goldmedalkids.tw/courses.html)：各類課程的上課影片
+- [冬令營／夏令營](https://goldmedalkids.tw/camp.html)
+- [榮譽金榜](https://goldmedalkids.tw/honor.html)
+- [預約試讀](https://goldmedalkids.tw/visit.html)
