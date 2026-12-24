@@ -1024,3 +1024,11 @@ footer span{display:block}
   .grid:has(>.card:only-child){grid-template-columns:1fr}
   .grid>.card:only-child .po{aspect-ratio:16/9}
 }
+
+/* LINE QR：電腦上才顯示，手機直接按「加 LINE」 */
+.lqr{display:none;margin:18px 0 0}
+@media(min-width:821px){
+  .lqr{display:flex;align-items:center;gap:16px}
+  .lqr img{width:150px;height:150px;border:2px solid var(--d);background:#fff}
+  .lqr figcaption{font-weight:800}
+}
