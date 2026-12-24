@@ -3,6 +3,9 @@ window.GM_ORIGIN = 'https://zaxardery8011-design.github.io/goldmedal-demo';
 
 /* 立案資料：照立案證書上的字填。一校三格都填了，八頁的頁尾才會出現那一校；有空格就不顯示。 */
 window.GM_LICENSE = {
-  fuxing: { name: '', org: '', no: '' },
-  yuwen: { name: '', org: '', no: '' }
+  fuxing: { name: '臺南市私立金復裕文理短期補習班', org: '臺南市政府教育局', no: '104年1月11日南市教社字第1031252325號' },
+  yuwen: { name: '金裕文股份有限公司附設臺南市私立金裕文文理短期補習班', org: '臺南市政府教育局', no: '115年5月13日南市教社字第1150634827號' }
 };
+
+/* 復興校第一句：空著就顯示網頁裡原本那句。店家確認後要換句子，填在這裡，首頁和復興校頁一起換。 */
+window.GM_LINE = { fuxing: '' };

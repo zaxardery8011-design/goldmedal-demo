@@ -274,6 +274,13 @@
     dlg.addEventListener('close', function () { byId('df').replaceChildren(); });
   }
 
+  /* 校區第一句：config.js 的 GM_LINE 有填才換，空著照網頁原本的字 */
+  var LINES = window.GM_LINE || {};
+  Array.prototype.forEach.call(document.querySelectorAll('[data-line]'), function (el) {
+    var line = LINES[el.getAttribute('data-line')];
+    if (line) el.textContent = line;
+  });
+
   /* 立案資料：config.js 三格都填了才會出現在頁尾，沒填就不顯示 */
   var foot = document.querySelector('footer .w');
   var LIC = window.GM_LICENSE || {};
