@@ -1087,3 +1087,46 @@ footer a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:820px){.why-hero{padding-bottom:14px}}
 @media(max-width:820px){.act.two .btn{flex-direction:column;gap:0}}
 @media(min-width:821px){.act.two .btn{gap:.4em}}
+
+/* 手機排版整理（2026-12-26）：間距一致、兩邊對齊、少掉單字落行 */
+@media(max-width:820px){
+  .band{padding:8px 0 6px}
+  .top nav{justify-content:space-between;gap:0 8px}
+  section{padding:36px 0}
+  .why-hero{padding:4px 0 28px;display:flow-root}
+  .why-hero .sub{margin-top:8px}
+  .why-hero .free{margin-top:10px}
+  .why-hero .act{margin-top:14px}
+  .motto2{margin-top:8px}
+  .near{padding-top:32px}
+  h1,h2,h3{text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+  p,li,dd,.four span{text-wrap:pretty}
+  .grid,.blk .grid{margin-top:16px}
+  .course,.grade-block{padding:28px 0 12px;margin-top:20px}
+  .grid .me{display:flex;flex-wrap:wrap;gap:0 8px;align-content:flex-start;min-height:3.2em}
+  .cbtn .btn,.morev .btn,.blk>.btn,.vp .btn{width:100%;text-align:center;justify-content:center}
+  .mt{margin-top:44px}
+  .cr{margin-top:6px}
+  footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+  body{padding-bottom:0;background:var(--d)}
+  main{background:var(--p)}
+  footer span{line-height:1.6}
+  footer span+span{margin-top:6px}
+}
+@media(max-width:520px){
+  .teach li:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media(max-width:820px){
+  .grid{align-items:start}
+  .grid .me{font-size:13.5px}
+  .grid .me>*{word-break:keep-all}
+  .grid .card{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
+  section:not(.why-hero) .act:not(.two) .btn{flex:1 1 100%;text-align:center;justify-content:center}
+  .why-hero .act .btn{white-space:nowrap;padding-left:8px;padding-right:8px}
+  footer a{white-space:nowrap}
+  .nr.cf .ds .pt{text-wrap:balance}
+}
+@media(max-width:379px){
+  .top nav a{font-size:13.5px}
+  .top nav{gap:0 6px}
+}
